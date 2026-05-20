@@ -1,0 +1,217 @@
+    :root {
+      --azul-escuro: #032d6f;
+      --azul-claro: #8095b6;
+      --vermelho-escuro: #a60404;
+      --vermelho-claro: #d18180;
+      --branco: #ffffff;
+      --cinza-bg: #f5f7fb;
+      --cinza-texto: #5a6478;
+      --cinza-borda: #e3e8f0;
+      --sombra: 0 10px 40px -10px rgba(3, 45, 111, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cinza-bg);
+      color: var(--azul-escuro);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px;
+    }
+
+    .container {
+      max-width: 560px;
+      width: 100%;
+      margin: auto;
+    }
+
+    /* Cabeçalho com logo */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header .marca {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--azul-escuro);
+      letter-spacing: -0.01em;
+    }
+
+    .header .marca sup { font-size: 0.55em; vertical-align: super; }
+
+    .header .subtitulo {
+      font-size: 0.8rem;
+      color: var(--cinza-texto);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+
+    /* Cartão principal */
+    .card {
+      background: var(--branco);
+      border-radius: 20px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: subir 0.5s ease-out forwards;
+    }
+
+    @keyframes subir {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Faixa de status */
+    .status {
+      padding: 28px 32px;
+      text-align: center;
+      color: var(--branco);
+    }
+
+    .status.valido { background: var(--azul-escuro); }
+    .status.invalido { background: var(--vermelho-escuro); }
+
+    .status .icone {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status .icone svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--branco);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .status h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .status p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    /* Corpo do certificado */
+    .corpo {
+      padding: 32px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cinza-borda);
+    }
+
+    .campo:last-child { border-bottom: none; }
+
+    .campo .rotulo {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cinza-texto);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .campo .valor {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--azul-escuro);
+    }
+
+    .campo .valor.destaque {
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    /* Estado inválido */
+    .erro-corpo {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .erro-corpo p {
+      color: var(--cinza-texto);
+      margin-bottom: 8px;
+    }
+
+    .erro-corpo .id-buscado {
+      display: inline-block;
+      background: var(--cinza-bg);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: var(--vermelho-escuro);
+      margin-top: 4px;
+    }
+
+    /* Rodapé */
+    .rodape {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--cinza-texto);
+    }
+
+    .rodape a {
+      color: var(--azul-escuro);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .rodape a:hover { text-decoration: underline; }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 60px 32px;
+      color: var(--cinza-texto);
+    }
+
+    .loading .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--cinza-borda);
+      border-top-color: var(--azul-escuro);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: girar 0.8s linear infinite;
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsividade */
+    @media (max-width: 480px) {
+      .corpo, .erro-corpo { padding: 24px; }
+      .status { padding: 24px; }
+      .status h1 { font-size: 1.3rem; }
+      .campo .valor.destaque { font-size: 1.4rem; }
+    }
